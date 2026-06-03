@@ -20,7 +20,7 @@ function ApplicationItem({ company, role, appliedDate, stipend, status }: Applic
         return 'bg-brand-cyan/10 text-brand-cyan-light border-brand-cyan/20';
       case 'Pending':
       default:
-        return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
+        return 'bg-brand-orange/10 text-brand-orange border-brand-orange/20';
     }
   };
 
@@ -32,33 +32,33 @@ function ApplicationItem({ company, role, appliedDate, stipend, status }: Applic
         return <Clock className="w-4 h-4 text-brand-cyan-light" />;
       case 'Pending':
       default:
-        return <AlertCircle className="w-4 h-4 text-amber-400" />;
+        return <AlertCircle className="w-4 h-4 text-brand-orange" />;
     }
   };
 
   return (
     <div className="p-5 rounded-2xl glass-panel relative overflow-hidden group flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div className="flex gap-4 items-start">
-        <div className="w-12 h-12 rounded-xl bg-navy-900 border border-white/5 flex items-center justify-center font-bold text-brand-indigo-light text-base shrink-0">
+        <div className="w-12 h-12 rounded-xl bg-surface-container-low border border-outline-variant/30 flex items-center justify-center font-heading font-bold text-brand-indigo-light text-base shrink-0 select-none">
           {company[0]}
         </div>
         <div className="space-y-1">
-          <h3 className="text-sm font-bold text-white group-hover:text-brand-indigo-light transition-colors">
+          <h3 className="text-sm font-bold text-on-surface group-hover:text-brand-indigo-light transition-colors tracking-tight">
             {role}
           </h3>
-          <p className="text-xs text-navy-400">{company}</p>
-          <div className="flex items-center gap-3 text-xs text-navy-400 pt-1">
+          <p className="text-xs text-text-dim">{company}</p>
+          <div className="flex items-center gap-3 text-[10px] font-mono-data text-text-dim pt-1 uppercase tracking-wider">
             <span className="flex items-center gap-1">
               <Calendar className="w-3.5 h-3.5" />
               Applied {appliedDate}
             </span>
             <span>•</span>
-            <span className="text-white/80 font-medium">{stipend}</span>
+            <span className="text-on-surface-variant/85">{stipend}</span>
           </div>
         </div>
       </div>
 
-      <div className={`flex items-center gap-1.5 px-3 py-1 rounded-full border text-[10px] font-bold tracking-wider uppercase select-none w-fit self-end md:self-auto ${getStatusStyle()}`}>
+      <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[9px] font-mono-data tracking-wider uppercase select-none w-fit self-end md:self-auto ${getStatusStyle()}`}>
         {getStatusIcon()}
         <span>{status}</span>
       </div>
@@ -94,11 +94,11 @@ export default function ApplicationsPage() {
   return (
     <div className="p-6 md:p-8 max-w-4xl mx-auto space-y-6">
       <div>
-        <h1 className="text-xl font-bold tracking-tight text-white flex items-center gap-2.5">
+        <h1 className="text-xl font-bold tracking-tight text-on-surface flex items-center gap-2.5 select-none">
           <Briefcase className="w-5 h-5 text-brand-indigo" />
           My Applications
         </h1>
-        <p className="text-xs text-navy-400 mt-1">Track the progress of your submitted internship profiles</p>
+        <p className="text-xs text-text-dim mt-1">Track the progress of your submitted internship profiles</p>
       </div>
 
       <div className="space-y-4">

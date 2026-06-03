@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Feed | Ascendra Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "surface-container": "#eaedff",
+                "on-tertiary-fixed": "#301400",
+                "tertiary": "#904900",
+                "surface-container-high": "#e2e7ff",
+                "on-tertiary-container": "#fffbff",
+                "on-error-container": "#93000a",
+                "primary-fixed-dim": "#c0c1ff",
+                "surface-tint": "#494bd6",
+                "outline": "#767586",
+                "error": "#ba1a1a",
+                "surface-container-lowest": "#ffffff",
+                "on-primary-fixed-variant": "#2f2ebe",
+                "primary": "#4648d4",
+                "on-secondary": "#ffffff",
+                "surface-container-highest": "#dae2fd",
+                "on-background": "#131b2e",
+                "tertiary-fixed": "#ffdcc5",
+                "on-error": "#ffffff",
+                "secondary": "#5c5f61",
+                "inverse-on-surface": "#eef0ff",
+                "surface-variant": "#dae2fd",
+                "background": "#faf8ff",
+                "on-tertiary": "#ffffff",
+                "secondary-container": "#e0e3e5",
+                "primary-container": "#6063ee",
+                "secondary-fixed": "#e0e3e5",
+                "on-secondary-fixed": "#191c1e",
+                "primary-fixed": "#e1e0ff",
+                "secondary-fixed-dim": "#c4c7c9",
+                "on-primary-fixed": "#07006c",
+                "tertiary-fixed-dim": "#ffb783",
+                "on-tertiary-fixed-variant": "#703700",
+                "on-surface-variant": "#464554",
+                "surface-container-low": "#f2f3ff",
+                "on-secondary-container": "#626567",
+                "outline-variant": "#c7c4d7",
+                "surface": "#faf8ff",
+                "error-container": "#ffdad6",
+                "on-primary-container": "#fffbff",
+                "inverse-surface": "#283044",
+                "on-secondary-fixed-variant": "#444749",
+                "tertiary-container": "#b55d00",
+                "surface-dim": "#d2d9f4",
+                "surface-bright": "#faf8ff",
+                "inverse-primary": "#c0c1ff",
+                "on-primary": "#ffffff",
+                "on-surface": "#131b2e"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "margin-desktop": "48px",
+                "lg": "24px",
+                "xxl": "64px",
+                "xl": "40px",
+                "margin-mobile": "16px",
+                "xs": "4px",
+                "md": "16px",
+                "sm": "8px",
+                "base": "4px",
+                "gutter": "24px"
+        },
+        "fontFamily": {
+                "label-sm": [
+                        "Inter"
+                ],
+                "headline-lg": [
+                        "Outfit"
+                ],
+                "body-md": [
+                        "Inter"
+                ],
+                "headline-xl": [
+                        "Outfit"
+                ],
+                "headline-lg-mobile": [
+                        "Outfit"
+                ],
+                "headline-xl-mobile": [
+                        "Outfit"
+                ],
+                "body-lg": [
+                        "Inter"
+                ],
+                "body-sm": [
+                        "Inter"
+                ],
+                "label-md": [
+                        "Inter"
+                ],
+                "headline-md": [
+                        "Outfit"
+                ]
+        },
+        "fontSize": {
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.02em",
+                                "fontWeight": "500"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-xl": [
+                        "48px",
+                        {
+                                "lineHeight": "56px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-xl-mobile": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-sm": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "letterSpacing": "0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        .light-panel {
+            background: #ffffff;
+            border: 1px solid #e0e3e5;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        .light-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transform: translateY(-2px);
+        }
+        .primary-bg {
+            background-color: #6366f1;
+        }
+        body {
+            background-color: #f8fafc; /* Very light slate-50 */
+            color: #0f172a; /* Slate-900 */
+        }
+        .drawer-open {
+            transform: translateX(0);
+        }
+        .drawer-closed {
+            transform: translateX(100%);
+        }
+    </style>
+</head>
+<body class="antialiased font-body-md text-body-md min-h-screen">
+<!-- Top Bar (Mobile) -->
+<header class="fixed top-4 left-4 right-4 z-50 flex lg:hidden justify-between items-center px-6 py-3 rounded-xl bg-white/90 backdrop-blur-xl border border-secondary-container shadow-sm">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tight text-primary">Ascendra Hub</span>
+<button class="material-symbols-outlined text-primary">menu</button>
+</header>
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden lg:flex flex-col w-64 fixed left-0 top-0 z-40 h-[calc(100vh-32px)] m-4 rounded-xl bg-white border-r border-secondary-container shadow-lg">
+<div class="p-6 border-b border-secondary-container">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Ascendra Hub</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Premium Internship Portal</p>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-6">
+<a class="flex items-center gap-3 px-4 py-3 bg-[#6366f1]/10 text-[#6366f1] rounded-lg font-bold transition-colors" href="#">
+<span class="material-symbols-outlined">dynamic_feed</span>
+<span>Feed</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-slate-50 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span>Applications</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-slate-50 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>Profile</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-slate-50 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="px-4 py-6 mt-auto space-y-2 border-t border-secondary-container">
+<button class="w-full primary-bg text-white font-bold py-3 px-4 rounded-xl active:scale-95 transition-all mb-4 hover:bg-opacity-90">
+                Find Internships
+            </button>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="text-body-sm">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-body-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-72 pt-24 lg:pt-8 px-4 lg:px-8 pb-12 max-w-[1440px] mx-auto">
+<header class="mb-10">
+<h2 class="font-headline-xl text-headline-xl text-slate-900 mb-2">Student Feed</h2>
+<p class="text-slate-600 max-w-2xl font-body-lg">Curated internship opportunities matching your profile in Product Design, Engineering, and Growth.</p>
+</header>
+<!-- Bento Filter Section (Micro Interaction) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-10">
+<div class="md:col-span-2 light-panel p-6 rounded-xl flex items-center justify-between group cursor-pointer">
+<div>
+<h3 class="font-headline-md text-headline-md text-[#6366f1]">Matching Jobs</h3>
+<p class="text-body-sm text-slate-600 mt-1">Based on your skills: React, Figma, Tailwind</p>
+</div>
+<div class="bg-[#6366f1]/10 p-3 rounded-full group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[#6366f1]">bolt</span>
+</div>
+</div>
+<div class="light-panel p-6 rounded-xl flex flex-col justify-center items-center text-center">
+<span class="font-headline-md text-headline-md text-[#6366f1]">124</span>
+<span class="text-body-sm text-slate-600 mt-1">New Posts Today</span>
+</div>
+<div class="light-panel p-6 rounded-xl flex flex-col justify-center items-center text-center">
+<span class="font-headline-md text-headline-md text-tertiary-container">14</span>
+<span class="text-body-sm text-slate-600 mt-1">Closing Soon</span>
+</div>
+</div>
+<!-- Jobs Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" id="job-feed">
+<!-- Job Card 1 -->
+<div class="light-card light-panel p-6 rounded-xl cursor-pointer transition-all duration-300 group" onclick="openDrawer('Product Design Intern', 'Neuralink Systems', 'San Francisco, CA (Hybrid)', '$4,500/mo')">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-slate-50 border border-secondary-container">
+<img alt="Company Logo" data-alt="A futuristic minimalist company logo featuring sharp geometric lines and a vibrant electric indigo color against a dark navy blue background, symbolizing innovation and high-tech elegance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIbnwi1We9gyKXmove-4YNLJNhfjG-nabIycvgjDXq5JFLRvNX-vcKpB7bWQwMp4myInibWGjgJafP525k5wSFZCRUr1Uo96fcwmi9KdEQQLNV9u23e3qMUGsHpMN0AECbJkOckTom6MfC0LAGhFUDJ_fWRGZGfQcgrBwZGks0zlfMUqSMXUAq6JKLvx0ALqofvgrjYEe4ndIxsSOnX-TA6-HxkSt589XPt-a8a177Y9_Nnrn4URikwIF9Qm56wAlYJ1ewiPF-Bjo5"/>
+</div>
+<span class="font-label-sm text-label-sm text-[#6366f1] bg-[#6366f1]/10 px-2 py-1 rounded">FEATURED</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-slate-900 mb-1 group-hover:text-[#6366f1] transition-colors">Product Design Intern</h3>
+<p class="font-body-md text-body-md font-medium text-slate-700 mb-4">Neuralink Systems</p>
+<div class="flex items-center gap-2 text-slate-600 text-body-sm mb-6">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span>San Francisco, CA (Hybrid)</span>
+</div>
+<div class="flex justify-between items-center pt-4 border-t border-secondary-container">
+<span class="font-label-md text-label-md font-semibold text-[#6366f1]">$4,500/mo</span>
+<span class="material-symbols-outlined text-slate-400 group-hover:translate-x-1 transition-transform group-hover:text-[#6366f1]">arrow_forward</span>
+</div>
+</div>
+<!-- Job Card 2 -->
+<div class="light-card light-panel p-6 rounded-xl cursor-pointer transition-all duration-300 group" onclick="openDrawer('Frontend Developer', 'Lumina Core', 'Remote', '$3,200/mo')">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-slate-50 border border-secondary-container">
+<img alt="Company Logo" data-alt="A professional abstract corporate logo with a glowing cyan neon ring centered on a dark matte black surface, creating a sophisticated futuristic tech company aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBT3_pBoSAUvh-W1VACc5cO--DH0-y3xkXLkZ2CCpfmlsg2l2HywRrElddODqyZK_rHKQe-4L_ZzXBu1JdWRfvdqLFOgYWvVGhdBVUzTXVvQd4ErWUwSrA96Sw2X6B-7WHOzp1j5QWt-_o7M763MQ32aHgFKe8rihDUIYdSnGitYzXQegJLM1I9oTejjBdPcKCXrvDUM6nskKgF1Ul8zc8AHxG3HQ4FicjcMZfnyxez7Jm_3c8vNO0PoSnmhE3Ay3V5KNjBjJ1fCUqZ"/>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary-container bg-tertiary-container/10 px-2 py-1 rounded">2 DAYS LEFT</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-slate-900 mb-1 group-hover:text-[#6366f1] transition-colors">Frontend Developer</h3>
+<p class="font-body-md text-body-md font-medium text-slate-700 mb-4">Lumina Core</p>
+<div class="flex items-center gap-2 text-slate-600 text-body-sm mb-6">
+<span class="material-symbols-outlined text-[18px]">cloud</span>
+<span>Remote</span>
+</div>
+<div class="flex justify-between items-center pt-4 border-t border-secondary-container">
+<span class="font-label-md text-label-md font-semibold text-[#6366f1]">$3,200/mo</span>
+<span class="material-symbols-outlined text-slate-400 group-hover:translate-x-1 transition-transform group-hover:text-[#6366f1]">arrow_forward</span>
+</div>
+</div>
+<!-- Job Card 3 -->
+<div class="light-card light-panel p-6 rounded-xl cursor-pointer transition-all duration-300 group" onclick="openDrawer('Growth Associate', 'Aura Fintech', 'New York, NY', '$3,800/mo')">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-slate-50 border border-secondary-container">
+<img alt="Company Logo" data-alt="A minimal and sleek fintech logo design, using a prism-like geometric shape that refracts light into indigo and cyan gradients, set against a deep midnight blue backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZIh0bAsJx1TgOVccu-RWHaisQjswbg55viVfdDPK6uPf0nRa6wFxA8mN9dCYwtMegsCYbJGyBcpYq_NVJkntdhFWK2lxH_VgNRilwAIVBVBFYTnD-Yornmx1AD-g3-3mNJVC8A_mk4MPOt6yfs4lyhl4-eKQo6UQWguJMZ0LG6_o7Lknk2mrZgYDhV1yj3WTZiBIpz4T-_FvwCjRTX2CdLSutxxF5NNNcegeFeiOfWsHGGxeE4Bhniw2kghoazMUzr3iu2H8EhSQW"/>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-slate-900 mb-1 group-hover:text-[#6366f1] transition-colors">Growth Associate</h3>
+<p class="font-body-md text-body-md font-medium text-slate-700 mb-4">Aura Fintech</p>
+<div class="flex items-center gap-2 text-slate-600 text-body-sm mb-6">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span>New York, NY</span>
+</div>
+<div class="flex justify-between items-center pt-4 border-t border-secondary-container">
+<span class="font-label-md text-label-md font-semibold text-[#6366f1]">$3,800/mo</span>
+<span class="material-symbols-outlined text-slate-400 group-hover:translate-x-1 transition-transform group-hover:text-[#6366f1]">arrow_forward</span>
+</div>
+</div>
+<!-- Job Card 4 -->
+<div class="light-card light-panel p-6 rounded-xl cursor-pointer transition-all duration-300 group" onclick="openDrawer('UX Research Intern', 'Ethos Labs', 'Austin, TX', '$4,000/mo')">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-slate-50 border border-secondary-container">
+<img alt="Company Logo" data-alt="A futuristic laboratory logo consisting of interconnected glass nodes and pulsing indigo light lines, evoking a sense of deep research and biological engineering on a black void background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxUo6XPNRtN8LFwNdizUJwriBZ08sixOm3vh2w_M-A0KOBXmUAzFafT3Y2dhirkHzn_BWBW29d5yJSa5g57bdp1RuioRfd_w7h_dR7eDii3T1MYilwCI6bJiyUmEq3WHlGeyhJM4XD1-pn6vpLWjsfNT4hokBLC8Le5xClOhgnmGR4099v5WUy7KHewJOe2IkQK9TPvPLTSnfZYMlM0-CbPVm2nqhoyhB3OpRxye8sDJFxyFEWb_AvYry92mSCud0CD-MoYeZ6Ljtg"/>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-slate-900 mb-1 group-hover:text-[#6366f1] transition-colors">UX Research Intern</h3>
+<p class="font-body-md text-body-md font-medium text-slate-700 mb-4">Ethos Labs</p>
+<div class="flex items-center gap-2 text-slate-600 text-body-sm mb-6">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span>Austin, TX</span>
+</div>
+<div class="flex justify-between items-center pt-4 border-t border-secondary-container">
+<span class="font-label-md text-label-md font-semibold text-[#6366f1]">$4,000/mo</span>
+<span class="material-symbols-outlined text-slate-400 group-hover:translate-x-1 transition-transform group-hover:text-[#6366f1]">arrow_forward</span>
+</div>
+</div>
+<!-- Job Card 5 -->
+<div class="light-card light-panel p-6 rounded-xl cursor-pointer transition-all duration-300 group" onclick="openDrawer('Systems Architect', 'Quantum Dynamics', 'Remote', '$5,000/mo')">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-slate-50 border border-secondary-container">
+<img alt="Company Logo" data-alt="An abstract quantum computing company logo with glowing light particles arranged in a double helix structure, illuminated by bright cyan and soft indigo light in a dark space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGEP5lRjWzeXlSp3xWwVHR-xNDmIBblY9UAtbr3tM42gLMhW3Ivo_ManGH3XftW0FtG3aAZAAx66re-w5zy2X3c1-vK_4iN7Jlk_78Ylx1PBVF9T9Vp3e8DMNeb9XH15fCFBt3fKUw0ry462PPYSrb20bsJsueMckrXmc0-xSqnUHT1zNbrfDfClWWVzSKOCZjYoI253hGnV0XLmwBYb38hGzHKVoiw71vahqVDv6NCjWoNCetWPB00NJxaiLMXuSdjSKhr2wZWYqT"/>
+</div>
+<span class="font-label-sm text-label-sm text-secondary bg-secondary/10 px-2 py-1 rounded">HIGH PAY</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-slate-900 mb-1 group-hover:text-[#6366f1] transition-colors">Systems Architect</h3>
+<p class="font-body-md text-body-md font-medium text-slate-700 mb-4">Quantum Dynamics</p>
+<div class="flex items-center gap-2 text-slate-600 text-body-sm mb-6">
+<span class="material-symbols-outlined text-[18px]">public</span>
+<span>Remote</span>
+</div>
+<div class="flex justify-between items-center pt-4 border-t border-secondary-container">
+<span class="font-label-md text-label-md font-semibold text-[#6366f1]">$5,000/mo</span>
+<span class="material-symbols-outlined text-slate-400 group-hover:translate-x-1 transition-transform group-hover:text-[#6366f1]">arrow_forward</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Side Drawer (Job Details) -->
+<div class="fixed inset-0 z-[60] pointer-events-none overflow-hidden" id="job-drawer">
+<!-- Backdrop -->
+<div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm opacity-0 transition-opacity duration-300 pointer-events-none" id="drawer-backdrop" onclick="closeDrawer()"></div>
+<!-- Drawer Content -->
+<div class="absolute right-0 top-0 bottom-0 w-full max-w-xl bg-white drawer-closed transition-transform duration-500 ease-in-out pointer-events-auto border-l border-secondary-container shadow-2xl flex flex-col" id="drawer-panel">
+<!-- Header -->
+<div class="p-8 border-b border-secondary-container relative">
+<button class="absolute top-8 right-8 material-symbols-outlined text-slate-500 hover:text-slate-900 transition-colors" onclick="closeDrawer()">close</button>
+<div class="mb-6 w-16 h-16 rounded-xl bg-slate-50 flex items-center justify-center border border-secondary-container shadow-sm">
+<span class="material-symbols-outlined text-[#6366f1] text-4xl">rocket_launch</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-slate-900 mb-1" id="drawer-title">Job Title</h2>
+<p class="font-body-lg text-body-lg text-slate-600 mb-4" id="drawer-company">Company Name</p>
+<div class="flex flex-wrap gap-4 text-slate-600 text-body-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span id="drawer-location">Location</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span class="font-label-md font-semibold text-[#6366f1]" id="drawer-stipend">Stipend</span>
+</div>
+</div>
+</div>
+<!-- Body -->
+<div class="flex-1 overflow-y-auto p-8 space-y-8 bg-slate-50/50">
+<section>
+<h4 class="font-headline-md text-headline-md text-slate-900 mb-3">Internship Description</h4>
+<p class="text-slate-700 leading-relaxed font-body-md">
+                        Join our award-winning design team to help build the future of immersive interfaces. You will be responsible for conceptualizing and executing high-fidelity designs for our core student ecosystem. We value curiosity, precision, and a passion for clean, modern aesthetics.
+                    </p>
+</section>
+<section>
+<h4 class="font-headline-md text-headline-md text-slate-900 mb-4">Requirements</h4>
+<ul class="space-y-3 text-slate-700 font-body-md">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-[#6366f1] text-[20px]">check_circle</span>
+<span>Strong portfolio demonstrating UI/UX principles</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-[#6366f1] text-[20px]">check_circle</span>
+<span>Proficiency in Figma and interactive prototyping</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-[#6366f1] text-[20px]">check_circle</span>
+<span>Experience with design systems and tokens</span>
+</li>
+</ul>
+</section>
+<section>
+<h4 class="font-headline-md text-headline-md text-slate-900 mb-4">Skills</h4>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-[#6366f1]/10 text-[#6366f1] rounded-full text-body-sm font-medium">Figma</span>
+<span class="px-3 py-1 bg-[#6366f1]/10 text-[#6366f1] rounded-full text-body-sm font-medium">React</span>
+<span class="px-3 py-1 bg-[#6366f1]/10 text-[#6366f1] rounded-full text-body-sm font-medium">Prototyping</span>
+<span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-body-sm font-medium">Motion Design</span>
+<span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-body-sm font-medium">User Research</span>
+</div>
+</section>
+</div>
+<!-- Footer Action -->
+<div class="p-8 border-t border-secondary-container bg-white">
+<button class="w-full primary-bg text-white font-bold py-4 px-6 rounded-xl text-body-lg shadow-md active:scale-[0.98] transition-all hover:bg-opacity-90">
+                    Apply Now
+                </button>
+<p class="text-center text-body-sm text-slate-500 mt-4">Applications close in 4 days</p>
+</div>
+</div>
+</div>
+<!-- Mobile Navigation Bottom Bar -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-secondary-container flex justify-around items-center py-4 px-2 shadow-lg">
+<a class="flex flex-col items-center text-[#6366f1]" href="#">
+<span class="material-symbols-outlined">dynamic_feed</span>
+<span class="text-[10px] mt-1 font-bold tracking-widest">Feed</span>
+</a>
+<a class="flex flex-col items-center text-slate-500 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span class="text-[10px] mt-1">Jobs</span>
+</a>
+<a class="flex flex-col items-center text-slate-500 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] mt-1">Profile</span>
+</a>
+<a class="flex flex-col items-center text-slate-500 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] mt-1">Settings</span>
+</a>
+</nav>
+<script>
+        function openDrawer(title, company, location, stipend) {
+            const drawer = document.getElementById('job-drawer');
+            const panel = document.getElementById('drawer-panel');
+            const backdrop = document.getElementById('drawer-backdrop');
+            
+            document.getElementById('drawer-title').innerText = title;
+            document.getElementById('drawer-company').innerText = company;
+            document.getElementById('drawer-location').innerText = location;
+            document.getElementById('drawer-stipend').innerText = stipend;
+
+            backdrop.classList.remove('pointer-events-none');
+            backdrop.classList.add('opacity-100', 'pointer-events-auto');
+            
+            panel.classList.remove('drawer-closed');
+            panel.classList.add('drawer-open');
+            
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDrawer() {
+            const panel = document.getElementById('drawer-panel');
+            const backdrop = document.getElementById('drawer-backdrop');
+
+            backdrop.classList.remove('opacity-100', 'pointer-events-auto');
+            backdrop.classList.add('opacity-0', 'pointer-events-none');
+            
+            panel.classList.remove('drawer-open');
+            panel.classList.add('drawer-closed');
+            
+            document.body.style.overflow = '';
+        }
+
+        // Close drawer on ESC key
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeDrawer();
+        });
+    </script>
+</body></html>

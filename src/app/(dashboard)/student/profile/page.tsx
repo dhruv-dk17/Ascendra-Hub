@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { User, Mail, School, GraduationCap, FileText, CheckCircle2, CloudUpload } from 'lucide-react';
+import { User, Mail, School, FileText, CloudUpload, BadgeCheck } from 'lucide-react';
 
 export default function StudentProfile() {
   const [profile, setProfile] = useState({
@@ -39,15 +39,15 @@ export default function StudentProfile() {
       {/* Profile Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-white flex items-center gap-2.5">
+          <h1 className="text-xl font-bold tracking-tight text-on-surface flex items-center gap-2.5 select-none">
             <User className="w-5 h-5 text-brand-indigo" />
             My Portfolio & Profile
           </h1>
-          <p className="text-xs text-navy-400 mt-1">Manage your details, skills, and resume credentials</p>
+          <p className="text-xs text-text-dim mt-1">Manage your details, skills, and resume credentials</p>
         </div>
         <button
           onClick={() => setIsEditing(!isEditing)}
-          className="px-4 py-2 rounded-xl text-xs font-bold border border-white/10 bg-white/5 hover:bg-white/10 transition-all cursor-pointer"
+          className="px-4 py-2 rounded-xl text-xs font-bold border border-outline-variant/30 bg-on-surface/5 hover:bg-on-surface/10 text-on-surface cursor-pointer transition-all"
         >
           {isEditing ? 'Cancel' : 'Edit Profile'}
         </button>
@@ -58,19 +58,19 @@ export default function StudentProfile() {
         <div className="md:col-span-1 space-y-6">
           {/* Avatar Details */}
           <div className="p-6 rounded-2xl glass-panel text-center space-y-4">
-            <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-brand-indigo to-brand-cyan flex items-center justify-center font-bold text-white text-3xl mx-auto border-2 border-white/10 shadow-lg glow-indigo">
+            <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-brand-indigo to-brand-cyan flex items-center justify-center font-heading font-bold text-white text-3xl mx-auto border-2 border-outline-variant/30 shadow-lg glow-indigo select-none">
               NK
             </div>
             <div>
-              <h2 className="text-base font-bold text-white">{profile.fullName}</h2>
+              <h2 className="text-base font-bold text-on-surface tracking-tight">{profile.fullName}</h2>
               <p className="text-xs text-brand-cyan-light mt-0.5 font-medium">B.Tech Student</p>
             </div>
-            <div className="pt-4 border-t border-white/5 space-y-2 text-left">
-              <div className="flex items-center gap-2.5 text-xs text-navy-200">
+            <div className="pt-4 border-t border-outline-variant/30 space-y-2 text-left">
+              <div className="flex items-center gap-2.5 text-xs text-on-surface-variant">
                 <Mail className="w-4 h-4 text-brand-indigo shrink-0" />
                 <span className="truncate">{profile.email}</span>
               </div>
-              <div className="flex items-center gap-2.5 text-xs text-navy-200">
+              <div className="flex items-center gap-2.5 text-xs text-on-surface-variant">
                 <School className="w-4 h-4 text-brand-indigo shrink-0" />
                 <span className="truncate">{profile.college}</span>
               </div>
@@ -79,31 +79,31 @@ export default function StudentProfile() {
 
           {/* Resume Upload Container */}
           <div className="p-6 rounded-2xl glass-panel space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-brand-cyan-light flex items-center gap-2">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-brand-cyan-light flex items-center gap-2 select-none">
               <FileText className="w-4 h-4" />
               Resume PDF
             </h3>
             
             {resumeName ? (
-              <div className="p-3 rounded-xl bg-navy-900 border border-white/5 flex items-center justify-between gap-3 text-xs">
+              <div className="p-3 rounded-xl bg-surface-container-low border border-outline-variant/30 flex items-center justify-between gap-3 text-[10px] font-mono-data">
                 <div className="flex items-center gap-2 truncate">
                   <FileText className="w-4 h-4 text-brand-cyan shrink-0" />
-                  <span className="text-white truncate font-medium">{resumeName}</span>
+                  <span className="text-on-surface truncate font-medium">{resumeName}</span>
                 </div>
-                <span className="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full shrink-0 font-bold">
+                <span className="text-[9px] uppercase tracking-wider bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full shrink-0 font-bold">
                   Verified
                 </span>
               </div>
             ) : (
-              <p className="text-xs text-navy-400">No resume uploaded yet.</p>
+              <p className="text-xs text-text-dim">No resume uploaded yet.</p>
             )}
 
-            <label className="flex flex-col items-center justify-center border border-dashed border-white/10 hover:border-brand-indigo/40 rounded-xl p-4 cursor-pointer hover:bg-white/[0.01] transition-all">
-              <CloudUpload className="w-6 h-6 text-navy-400 mb-2" />
-              <span className="text-xs text-white font-semibold">
+            <label className="flex flex-col items-center justify-center border border-dashed border-outline-variant/30 hover:border-brand-indigo/40 rounded-xl p-4 cursor-pointer hover:bg-on-surface/5 transition-all">
+              <CloudUpload className="w-6 h-6 text-text-dim mb-2" />
+              <span className="text-xs text-on-surface font-semibold">
                 {uploading ? 'Uploading...' : 'Upload New Resume'}
               </span>
-              <span className="text-[10px] text-navy-400 mt-1">PDF format only (Max 5MB)</span>
+              <span className="text-[10px] text-text-dim mt-1 font-mono-data">PDF format (Max 5MB)</span>
               <input 
                 type="file" 
                 accept=".pdf" 
@@ -122,75 +122,75 @@ export default function StudentProfile() {
               <form onSubmit={handleSave} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs text-navy-400 font-semibold">Full Name</label>
+                    <label className="text-xs text-text-dim font-semibold">Full Name</label>
                     <input
                       type="text"
                       value={profile.fullName}
                       onChange={(e) => setProfile({ ...profile, fullName: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg bg-navy-900 border border-white/5 focus:border-brand-indigo/50 focus:outline-none text-xs text-white"
+                      className="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant/30 focus:outline-none text-xs text-on-surface input-focus"
                       required
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-xs text-navy-400 font-semibold">Contact Email</label>
+                    <label className="text-xs text-text-dim font-semibold">Contact Email</label>
                     <input
                       type="email"
                       value={profile.email}
                       onChange={(e) => setProfile({ ...profile, email: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg bg-navy-900 border border-white/5 focus:border-brand-indigo/50 focus:outline-none text-xs text-white"
+                      className="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant/30 focus:outline-none text-xs text-on-surface input-focus"
                       required
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs text-navy-400 font-semibold">College / University</label>
+                  <label className="text-xs text-text-dim font-semibold">College / University</label>
                   <input
                     type="text"
                     value={profile.college}
                     onChange={(e) => setProfile({ ...profile, college: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg bg-navy-900 border border-white/5 focus:border-brand-indigo/50 focus:outline-none text-xs text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant/30 focus:outline-none text-xs text-on-surface input-focus"
                     required
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="sm:col-span-2 space-y-1.5">
-                    <label className="text-xs text-navy-400 font-semibold">Degree Course</label>
+                    <label className="text-xs text-text-dim font-semibold">Degree Course</label>
                     <input
                       type="text"
                       value={profile.degree}
                       onChange={(e) => setProfile({ ...profile, degree: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg bg-navy-900 border border-white/5 focus:border-brand-indigo/50 focus:outline-none text-xs text-white"
+                      className="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant/30 focus:outline-none text-xs text-on-surface input-focus"
                       required
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-xs text-navy-400 font-semibold">Graduation Year</label>
+                    <label className="text-xs text-text-dim font-semibold">Graduation Year</label>
                     <input
                       type="number"
                       value={profile.gradYear}
                       onChange={(e) => setProfile({ ...profile, gradYear: e.target.value })}
-                      className="w-full px-3 py-2 rounded-lg bg-navy-900 border border-white/5 focus:border-brand-indigo/50 focus:outline-none text-xs text-white"
+                      className="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant/30 focus:outline-none text-xs text-on-surface input-focus font-mono-data"
                       required
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs text-navy-400 font-semibold">Professional Bio</label>
+                  <label className="text-xs text-text-dim font-semibold">Professional Bio</label>
                   <textarea
                     value={profile.bio}
                     onChange={(e) => setProfile({ ...profile, bio: e.target.value })}
                     rows={4}
-                    className="w-full px-3 py-2 rounded-lg bg-navy-900 border border-white/5 focus:border-brand-indigo/50 focus:outline-none text-xs text-white resize-none"
+                    className="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant/30 focus:outline-none text-xs text-on-surface resize-none input-focus"
                     required
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-brand-indigo to-brand-cyan hover:shadow-lg transition-all"
+                  className="w-full py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-brand-indigo to-brand-cyan hover:shadow-lg cursor-pointer transition-all active:scale-[0.98] glow-indigo"
                 >
                   Save Profile Changes
                 </button>
@@ -199,33 +199,36 @@ export default function StudentProfile() {
               <div className="space-y-6">
                 {/* Bio Block */}
                 <div className="space-y-2">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-brand-cyan-light">Bio</h3>
-                  <p className="text-xs leading-relaxed text-navy-200">{profile.bio}</p>
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-brand-cyan-light select-none">Bio</h3>
+                  <p className="text-xs leading-relaxed text-on-surface-variant">{profile.bio}</p>
                 </div>
 
                 {/* College Block */}
-                <div className="space-y-3 pt-4 border-t border-white/5">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-brand-cyan-light">Education Details</h3>
+                <div className="space-y-3 pt-4 border-t border-outline-variant/30">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-brand-cyan-light select-none">Education Details</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1">
-                      <p className="text-[10px] text-navy-400 font-medium">Institution</p>
-                      <p className="text-xs font-semibold text-white">{profile.college}</p>
+                      <p className="text-[10px] text-text-dim font-semibold uppercase tracking-wider">Institution</p>
+                      <p className="text-xs font-bold text-on-surface">{profile.college}</p>
                     </div>
                     <div className="space-y-1">
-                      <p className="text-[10px] text-navy-400 font-medium">Degree Program</p>
-                      <p className="text-xs font-semibold text-white">{profile.degree} (Class of {profile.gradYear})</p>
+                      <p className="text-[10px] text-text-dim font-semibold uppercase tracking-wider">Degree Program</p>
+                      <p className="text-xs font-bold text-on-surface">{profile.degree}</p>
+                      <p className="text-[10px] font-mono-data uppercase tracking-wider text-brand-cyan-light mt-0.5">
+                        Class of {profile.gradYear}
+                      </p>
                     </div>
                   </div>
                 </div>
 
                 {/* Skills Block */}
-                <div className="space-y-3 pt-4 border-t border-white/5">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-brand-cyan-light">Portfolio Skills</h3>
+                <div className="space-y-3 pt-4 border-t border-outline-variant/30">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-brand-cyan-light select-none">Portfolio Skills</h3>
                   <div className="flex flex-wrap gap-1.5">
                     {profile.skills.map((skill, index) => (
                       <span 
                         key={index} 
-                        className="text-[10px] font-semibold px-3 py-1 rounded-lg bg-navy-900 border border-white/5 text-navy-200"
+                        className="text-[9px] font-mono-data tracking-wider px-3 py-1 rounded-lg bg-surface-container-low border border-outline-variant/30 text-on-surface-variant"
                       >
                         {skill}
                       </span>
