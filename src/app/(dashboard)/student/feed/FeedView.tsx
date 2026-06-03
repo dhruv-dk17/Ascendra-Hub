@@ -3,6 +3,19 @@
 import { useState } from 'react'
 import { Job, applyForJob } from '@/app/actions/jobActions'
 import Image from 'next/image'
+import { 
+  X, 
+  MapPin, 
+  Briefcase, 
+  CheckCircle, 
+  Zap, 
+  Users, 
+  ArrowRight, 
+  GraduationCap, 
+  BadgeCheck, 
+  ShieldCheck,
+  Globe
+} from 'lucide-react'
 
 export default function FeedView({ initialJobs }: { initialJobs: Job[] }) {
   const [selectedJob, setSelectedJob] = useState<Job | null>(null)
@@ -60,8 +73,8 @@ export default function FeedView({ initialJobs }: { initialJobs: Job[] }) {
               <h3 className="font-headline-md text-2xl text-secondary font-bold">Matching Jobs</h3>
               <p className="text-sm text-text-dim font-medium mt-1">Based on your skills: React, Figma, Tailwind</p>
             </div>
-            <div className="bg-secondary/10 p-3 rounded-full group-hover:scale-110 transition-transform">
-              <span className="material-symbols-outlined text-secondary">bolt</span>
+            <div className="bg-secondary/10 p-3 rounded-full group-hover:scale-110 transition-transform flex items-center justify-center">
+              <Zap className="w-6 h-6 text-secondary fill-secondary/10" />
             </div>
           </div>
           <div className="glass-panel p-6 rounded-2xl flex flex-col justify-center items-center text-center">
@@ -94,7 +107,7 @@ export default function FeedView({ initialJobs }: { initialJobs: Job[] }) {
                 : 'bg-surface-container-high/40 text-text-dim border border-glass-stroke hover:text-on-surface hover:bg-surface-container-high/75'
             }`}
           >
-            <span className="material-symbols-outlined text-[14px]">bolt</span>
+            <Zap className="w-3.5 h-3.5" />
             Best Matches (95%+)
           </button>
           <button
@@ -105,7 +118,7 @@ export default function FeedView({ initialJobs }: { initialJobs: Job[] }) {
                 : 'bg-surface-container-high/40 text-text-dim border border-glass-stroke hover:text-on-surface hover:bg-surface-container-high/75'
             }`}
           >
-            <span className="material-symbols-outlined text-[14px]">public</span>
+            <Globe className="w-3.5 h-3.5" />
             Remote Only
           </button>
           <button
@@ -116,7 +129,7 @@ export default function FeedView({ initialJobs }: { initialJobs: Job[] }) {
                 : 'bg-surface-container-high/40 text-text-dim border border-glass-stroke hover:text-on-surface hover:bg-surface-container-high/75'
             }`}
           >
-            <span className="material-symbols-outlined text-[14px]">payments</span>
+            <Briefcase className="w-3.5 h-3.5" />
             High Stipend (+$4,000/mo)
           </button>
         </div>
@@ -139,12 +152,12 @@ export default function FeedView({ initialJobs }: { initialJobs: Job[] }) {
                       {job.logo_url ? (
                         <Image src={job.logo_url} alt={`${job.company_name} logo`} fill sizes="48px" className="object-cover" />
                       ) : (
-                        <span className="material-symbols-outlined text-primary text-2xl">rocket_launch</span>
+                        <Briefcase className="w-6 h-6 text-primary" />
                       )}
                     </div>
                     {job.is_verified && (
                       <div className="absolute -top-1.5 -right-1.5 bg-background rounded-full p-0.5 shadow-sm border border-glass-stroke flex items-center justify-center">
-                        <span className="material-symbols-outlined text-[14px] text-brand-cyan select-none flex items-center justify-center font-bold">verified</span>
+                        <BadgeCheck className="w-4 h-4 text-brand-cyan fill-background" />
                       </div>
                     )}
                   </div>
@@ -172,19 +185,19 @@ export default function FeedView({ initialJobs }: { initialJobs: Job[] }) {
                 </div>
                 
                 <div className="flex items-center gap-2 text-text-dim text-xs mb-4">
-                  <span className="material-symbols-outlined text-[16px] text-text-dim/80">location_on</span>
+                  <MapPin className="w-3.5 h-3.5 text-text-dim/80" />
                   <span>{job.location}</span>
                 </div>
 
                 {/* Trust details - Bandwagon / Integrity */}
                 <div className="flex flex-wrap items-center gap-2.5 text-[10px] text-text-dim mb-6 font-medium border-t border-glass-stroke/40 pt-3.5">
                   <div className="flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[14px] text-brand-cyan">bolt</span>
+                    <Zap className="w-3.5 h-3.5 text-brand-cyan" />
                     <span>{job.response_rate}% response rate</span>
                   </div>
                   <span>•</span>
                   <div className="flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[14px] text-emerald-500">group</span>
+                    <Users className="w-3.5 h-3.5 text-emerald-500" />
                     <span>{job.active_applicants} applied</span>
                   </div>
                 </div>
@@ -196,7 +209,7 @@ export default function FeedView({ initialJobs }: { initialJobs: Job[] }) {
                   <span className="font-label-mono text-sm font-bold text-primary">{job.stipend}</span>
                 </div>
                 <div className="w-8 h-8 rounded-full bg-surface-container-high border border-glass-stroke flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all duration-300">
-                  <span className="material-symbols-outlined text-[18px] text-text-dim group-hover:text-white group-hover:translate-x-0.5 transition-all">arrow_forward</span>
+                  <ArrowRight className="w-4 h-4 text-text-dim group-hover:text-white group-hover:translate-x-0.5 transition-all" />
                 </div>
               </div>
             </div>
@@ -219,16 +232,17 @@ export default function FeedView({ initialJobs }: { initialJobs: Job[] }) {
               {/* Header */}
               <div className="p-8 border-b border-glass-stroke relative">
                 <button 
-                  className="absolute top-8 right-8 material-symbols-outlined text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer select-none" 
+                  className="absolute top-8 right-8 p-2 rounded-full border border-outline-variant/35 bg-surface-container-high/40 text-text-dim hover:text-on-surface hover:bg-surface-container-high transition-colors cursor-pointer select-none flex items-center justify-center" 
                   onClick={closeDrawer}
+                  aria-label="Close Drawer"
                 >
-                  close
+                  <X className="w-4 h-4" />
                 </button>
                 <div className="mb-6 w-16 h-16 rounded-xl bg-surface-container-high flex items-center justify-center border border-glass-stroke relative overflow-hidden shadow-sm">
                   {selectedJob.logo_url ? (
                     <Image src={selectedJob.logo_url} alt="Logo" fill sizes="64px" className="object-cover" />
                   ) : (
-                    <span className="material-symbols-outlined text-primary text-4xl">rocket_launch</span>
+                    <Briefcase className="w-8 h-8 text-primary" />
                   )}
                 </div>
                 <h2 className="font-headline-lg text-3xl text-on-surface mb-1 font-bold tracking-tight">{selectedJob.title}</h2>
@@ -236,11 +250,11 @@ export default function FeedView({ initialJobs }: { initialJobs: Job[] }) {
                 
                 <div className="flex flex-wrap gap-4 text-text-dim text-sm">
                   <div className="flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[18px]">location_on</span>
+                    <MapPin className="w-4 h-4 text-text-dim" />
                     <span>{selectedJob.location}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[18px]">payments</span>
+                    <Briefcase className="w-4 h-4 text-primary" />
                     <span className="font-label-mono text-primary font-bold">{selectedJob.stipend}</span>
                   </div>
                 </div>
@@ -248,15 +262,15 @@ export default function FeedView({ initialJobs }: { initialJobs: Job[] }) {
                 {/* Verification Badges */}
                 <div className="mt-6 grid grid-cols-3 gap-2 text-[10px] font-bold text-on-surface-variant select-none">
                   <div className="flex items-center gap-1.5 p-2 rounded-xl bg-surface-container-high/40 border border-glass-stroke/60">
-                    <span className="material-symbols-outlined text-[14px] text-emerald-500">check_circle</span>
+                    <CheckCircle className="w-3.5 h-3.5 text-emerald-500" />
                     <span>Verified Stipend</span>
                   </div>
                   <div className="flex items-center gap-1.5 p-2 rounded-xl bg-surface-container-high/40 border border-glass-stroke/60">
-                    <span className="material-symbols-outlined text-[14px] text-brand-cyan">verified_user</span>
+                    <ShieldCheck className="w-3.5 h-3.5 text-brand-cyan" />
                     <span>Secure Contract</span>
                   </div>
                   <div className="flex items-center gap-1.5 p-2 rounded-xl bg-surface-container-high/40 border border-glass-stroke/60">
-                    <span className="material-symbols-outlined text-[14px] text-brand-orange">bolt</span>
+                    <Zap className="w-3.5 h-3.5 text-brand-orange fill-brand-orange/10" />
                     <span>Active Hiring</span>
                   </div>
                 </div>
@@ -296,7 +310,7 @@ export default function FeedView({ initialJobs }: { initialJobs: Job[] }) {
                     <ul className="space-y-3 text-on-surface-variant font-medium text-sm">
                       {selectedJob.requirements.map((req, i) => (
                         <li key={i} className="flex items-start gap-3">
-                          <span className="material-symbols-outlined text-secondary text-[20px] shrink-0">check_circle</span>
+                          <CheckCircle className="w-4 h-4 text-secondary shrink-0 mt-0.5" />
                           <span>{req}</span>
                         </li>
                       ))}
@@ -327,7 +341,7 @@ export default function FeedView({ initialJobs }: { initialJobs: Job[] }) {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-1.5">
                         <h5 className="text-xs font-bold text-on-surface truncate">{selectedJob.recruiter_name || 'Sarah Jenkins'}</h5>
-                        <span className="material-symbols-outlined text-[14px] text-brand-cyan select-none flex items-center justify-center">verified</span>
+                        <BadgeCheck className="w-4 h-4 text-brand-cyan fill-background" />
                       </div>
                       <p className="text-[10px] text-text-dim truncate">{selectedJob.recruiter_title || 'Talent Acquisition Team'}</p>
                     </div>
@@ -345,7 +359,7 @@ export default function FeedView({ initialJobs }: { initialJobs: Job[] }) {
                 {/* Social Proof & Bandwagon Section */}
                 <section className="p-4 rounded-xl bg-primary/5 border border-primary/10 space-y-2">
                   <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[16px] text-primary">school</span>
+                    <GraduationCap className="w-4 h-4 text-primary" />
                     <span className="text-xs font-bold text-on-surface select-none">Campus Activity</span>
                   </div>
                   <p className="text-[10px] text-on-surface-variant leading-relaxed font-medium">

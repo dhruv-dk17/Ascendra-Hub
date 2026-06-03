@@ -102,8 +102,9 @@ export default function SettingsPage() {
                 <p className="text-xs font-semibold text-on-surface">Two-Factor Authentication</p>
                 <p className="text-[10px] text-on-surface-variant mt-0.5">Secure your student account with an extra verification step</p>
               </div>
-              <button className="text-[10px] font-mono-data uppercase tracking-wider font-bold text-on-surface-variant hover:text-on-surface px-2.5 py-1 rounded bg-surface-container-high hover:bg-surface-container-highest transition-all cursor-pointer">
-                SETUP 2FA
+              <button className="text-[10px] font-mono-data uppercase tracking-wider font-bold text-primary px-3 py-1.5 rounded-lg border border-primary/20 hover:border-primary/40 bg-primary/5 hover:bg-primary/10 transition-all cursor-pointer flex items-center gap-1.5 shadow-sm">
+                <Lock className="w-3.5 h-3.5" />
+                Setup 2FA
               </button>
             </div>
           </div>
@@ -121,8 +122,9 @@ export default function SettingsPage() {
           </div>
           <button
             onClick={handleSave}
-            className="px-6 py-2 rounded-xl text-xs font-mono-data uppercase tracking-wider font-bold text-white bg-gradient-to-r from-brand-indigo to-brand-cyan hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer"
+            className="px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-brand-indigo to-brand-cyan hover:shadow-lg hover:brightness-110 transition-all active:scale-[0.98] cursor-pointer flex items-center gap-1.5"
           >
+            <CheckCircle2 className="w-4 h-4" />
             Save Preferences
           </button>
         </div>

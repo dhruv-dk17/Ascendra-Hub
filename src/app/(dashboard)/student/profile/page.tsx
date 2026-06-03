@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { User, Mail, School, FileText, CloudUpload, BadgeCheck } from 'lucide-react';
+import { User, Mail, School, FileText, CloudUpload, BadgeCheck, X, Edit2, CheckCircle2 } from 'lucide-react';
 
 export default function StudentProfile() {
   const [profile, setProfile] = useState({
@@ -47,9 +47,19 @@ export default function StudentProfile() {
         </div>
         <button
           onClick={() => setIsEditing(!isEditing)}
-          className="px-4 py-2 rounded-xl text-xs font-bold border border-outline-variant/30 bg-on-surface/5 hover:bg-on-surface/10 text-on-surface cursor-pointer transition-all"
+          className="px-4 py-2 rounded-xl text-xs font-bold border border-primary/25 bg-primary/5 hover:bg-primary/10 text-primary cursor-pointer transition-all flex items-center gap-1.5"
         >
-          {isEditing ? 'Cancel' : 'Edit Profile'}
+          {isEditing ? (
+            <>
+              <X className="w-3.5 h-3.5" />
+              Cancel
+            </>
+          ) : (
+            <>
+              <Edit2 className="w-3.5 h-3.5" />
+              Edit Profile
+            </>
+          )}
         </button>
       </div>
 
@@ -190,8 +200,9 @@ export default function StudentProfile() {
 
                 <button
                   type="submit"
-                  className="w-full py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-brand-indigo to-brand-cyan hover:shadow-lg cursor-pointer transition-all active:scale-[0.98] glow-indigo"
+                  className="w-full py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-brand-indigo to-brand-cyan hover:shadow-lg cursor-pointer transition-all active:scale-[0.98] glow-indigo flex items-center justify-center gap-1.5"
                 >
+                  <CheckCircle2 className="w-4 h-4" />
                   Save Profile Changes
                 </button>
               </form>
